@@ -1,0 +1,62 @@
+{
+  "name": "Trash Classifier",
+  "description": "A machine learning project for classifying trash images into categories such as cardboard, glass, metal, paper, plastic, and trash. Includes backend (Flask), frontend (React), and model training/evaluation scripts.",
+  "architecture": {
+    "data_layer": {
+      "dataset": "trashnet/",
+      "split_script": "split_dataset.py"
+    },
+    "model_layer": {
+      "training_script": "train_model.py",
+      "model_file": "trash_classifier_model.h5",
+      "evaluation_script": "evaluate_model.py"
+    },
+    "backend_layer": {
+      "server": "app.py",
+      "static_files": "static/",
+      "templates": ["templates/index.html", "templates/result.html"]
+    },
+    "frontend_layer": {
+      "app_folder": "frontend/",
+      "main_files": ["src/App.tsx", "src/pages/", "public/", "index.html"]
+    }
+  },
+  "workflow": [
+    "Organize dataset into class folders under trashnet/",
+    "Split dataset using split_dataset.py",
+    "Train model with train_model.py and save as trash_classifier_model.h5",
+    "Evaluate model with evaluate_model.py",
+    "Start backend server with app.py",
+    "Run frontend React app in frontend/",
+    "User uploads image via frontend, backend predicts class and returns result"
+  ],
+  "model_architecture": {
+    "base_model": "MobileNetV2 (pre-trained)",
+    "input_shape": [224, 224, 3],
+    "custom_layers": [
+      "Flatten",
+      {"Dense": {"units": 128, "activation": "relu"}},
+      {"Dropout": 0.5},
+      {"Dense": {"units": 6, "activation": "softmax"}}
+    ],
+    "data_augmentation": [
+      "rotation_range: 20",
+      "zoom_range: 0.2",
+      "horizontal_flip: true",
+      "rescale: 1./255"
+    ],
+    "optimizer": "Adam",
+    "learning_rate": 0.0001,
+    "loss": "categorical_crossentropy",
+    "metrics": ["accuracy"],
+    "epochs": 10
+  },
+  "categories": [
+    "cardboard",
+    "glass",
+    "metal",
+    "paper",
+    "plastic",
+    "trash"
+  ]
+}
